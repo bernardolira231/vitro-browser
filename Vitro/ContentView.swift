@@ -54,6 +54,14 @@ struct ContentView: View {
                             Text(tab.title)
                             Spacer()
                         }
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 6)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8).fill(
+                                tabList.activeTabID == tab.id
+                                    ? Color.primary.opacity(0.1)
+                                    : Color.clear)
+                        )
                         .contentShape(Rectangle())
                         .onTapGesture {
                             tabList.activateTab(id: tab.id)
@@ -88,7 +96,9 @@ struct ContentView: View {
                 urlText = activeTab.url.absoluteString
             }
         }
-        .onAppear { tabList.openTab(url: URL(string: "https://youtube.com")!) }
+        .onAppear {
+            tabList.openTab(url: URL(string: "https://youtube.com")!)
+        }
     }
 
     private func setTrafficLightsHidden(_ hidden: Bool) {
