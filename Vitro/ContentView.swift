@@ -12,6 +12,9 @@ struct ContentView: View {
     @State private var isSidebarVisible = false
     @State private var window: NSWindow?
     @State private var tabList = TabList()
+    @State private var isCommandBarVisible = false
+    @State private var commandText = ""
+    @FocusState private var isCommandBarFocused: Bool
 
     var body: some View {
         ZStack(alignment: .leading) {
@@ -79,6 +82,30 @@ struct ContentView: View {
                 }
                 .transition(.move(edge: .leading))
             }
+            if isCommandBarVisible {
+                TextField("Search or enter address", text: $commandText)
+                    .textFieldStyle(.plain)
+                    .font(.title3)
+                    .focused($isCommandBarFocused)
+                    .onSubmit {
+                        if let url = URLResolver.resolve(commandText) {
+                            tabList.openTab(url: url)
+                        }
+                        commandText = ""
+                        isCommandBarVisible = false
+                    }
+                    .onExitCommand {
+                        commandText = ""
+                        isCommandBarVisible = false
+                    }
+                    .padding()
+                    .frame(width: 600)
+                    .glassEffect(in: .rect(cornerRadius: 16))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .onAppear {
+                        isCommandBarFocused = true
+                    }
+            }
         }
         .ignoresSafeArea()
         .background(
@@ -98,6 +125,13 @@ struct ContentView: View {
         }
         .onAppear {
             tabList.openTab(url: URL(string: "https://youtube.com")!)
+        }
+        .background {
+            Button("New Tab") {
+                isCommandBarVisible = true
+            }
+            .keyboardShortcut("t", modifiers: [.command])
+            .opacity(0)
         }
     }
 
