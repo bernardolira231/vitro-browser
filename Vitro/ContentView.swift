@@ -35,50 +35,13 @@ struct ContentView: View {
                 }
 
             if isSidebarVisible {
-                VStack(spacing: 12) {
-                    Color.clear
-                        .frame(height: 28)
-                        .contentShape(Rectangle())
-                        .gesture(WindowDragGesture())
-                    TextField("Search or enter URL", text: $urlText)
-                        .onSubmit {
-                            if let url = URLResolver.resolve(urlText) {
-                                tabList.navigateActiveTab(to: url)
-                            }
-                        }
-                        .padding(.bottom, 12)
-                    Divider()
-                        .padding(.bottom, 8)
-                    ForEach(tabList.tabs) { tab in
-                        HStack {
-                            Image(systemName: "globe")
-                            Text(tab.title)
-                            Spacer()
-                        }
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 6)
-                        .background(
-                            RoundedRectangle(cornerRadius: 8).fill(
-                                tabList.activeTabID == tab.id
-                                    ? Color.primary.opacity(0.1)
-                                    : Color.clear)
-                        )
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            tabList.activateTab(id: tab.id)
+                Sidebar(tabList: $tabList, urlText: $urlText)
+                    .onHover { hovering in
+                        if !hovering {
+                            isSidebarVisible = false
                         }
                     }
-                    Spacer()
-                }
-                .padding()
-                .frame(width: 260)
-                .glassEffect(in: .rect(cornerRadius: 16))
-                .onHover { hovering in
-                    if !hovering {
-                        isSidebarVisible = false
-                    }
-                }
-                .transition(.move(edge: .leading))
+                    .transition(.move(edge: .leading))
             }
             if isCommandBarVisible {
                 CommandBar(
