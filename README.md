@@ -10,15 +10,15 @@ A light, fast and customizable web browser for macOS, built with SwiftUI and Web
 - **Vertical tabs** — a glass sidebar that appears on hover, with the URL field and tabs.
 - **Workspaces** — group tabs by context and switch between them instantly.
 - **Persistence** — tabs and workspaces restored on launch.
-- **Keyboard driven** — `⌘T` new tab, `⌘W` close tab, `⌘L` focus URL.
+- **Keyboard driven** — `⌘T` command bar for a new tab, `⌘W` close tab, `⌘L` focus URL.
 
 ## Roadmap (v0.1)
 
-- [ ] M1 — Window, web view and URL navigation
-- [ ] M2 — Hover-revealed glass sidebar
-- [ ] M3 — Vertical tabs
+- [x] M1 — Window, web view and URL navigation
+- [x] M2 — Hover-revealed glass sidebar
+- [ ] M3 — Vertical tabs, opened from a `⌘T` command bar
 - [ ] M4 — Workspaces and persistence
-- [ ] M5 — Keyboard shortcuts and polish
+- [ ] M5 — Keyboard shortcuts (`⌘W`, `⌘L`) and polish
 
 ## Tech stack
 

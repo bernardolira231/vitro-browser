@@ -7,3 +7,4 @@ buildServer.json
 .atl/
 .compile
 .engram/
+.nvim/
