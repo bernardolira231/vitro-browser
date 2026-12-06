@@ -23,10 +23,13 @@ struct Sidebar: View {
             Divider()
                 .padding(.bottom, 8)
             ForEach(tabList.tabs) { tab in
-                TabRow(tab: tab, isActive: tabList.activeTabID == tab.id)
-                    .onTapGesture {
-                        tabList.activateTab(id: tab.id)
-                    }
+                TabRow(
+                    tab: tab, isActive: tabList.activeTabID == tab.id,
+                    onClose: { tabList.closeTab(id: tab.id) }
+                )
+                .onTapGesture {
+                    tabList.activateTab(id: tab.id)
+                }
             }
             Spacer()
         }
@@ -40,12 +43,24 @@ struct Sidebar: View {
 private struct TabRow: View {
     let tab: Tab
     let isActive: Bool
+    let onClose: () -> Void
+
+    @State private var isHovering = false
 
     var body: some View {
         HStack {
             Image(systemName: "globe")
             Text(tab.title)
             Spacer()
+            if isHovering {
+                Button {
+                    onClose()
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+            }
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 6)
@@ -54,5 +69,8 @@ private struct TabRow: View {
                 .fill(isActive ? Color.primary.opacity(0.1) : Color.clear)
         )
         .contentShape(Rectangle())
+        .onHover { hovering in
+            isHovering = hovering
+        }
     }
 }
