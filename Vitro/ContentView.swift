@@ -29,7 +29,8 @@ struct ContentView: View {
                     url: Binding(
                         get: { tab.url },
                         set: { newURL in tabList.navigateTab(id: tab.id, to: newURL) }
-                    )
+                    ),
+                    onTitleChange: { title in tabList.renameTab(id: tab.id, to: title) }
                 )
                 .opacity(tabList.activeTabID == tab.id ? 1 : 0)
                 .allowsHitTesting(tabList.activeTabID == tab.id)

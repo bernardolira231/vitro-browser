@@ -161,4 +161,20 @@ struct TabListTests {
         #expect(tabList.tabs[1].url == urlB)
         #expect(tabList.activeTab?.id == tabList.tabs[1].id)
     }
+
+    @Test func renamingATabChangesOnlyThatTab() throws {
+        var tabList = TabList()
+        let urlA = URL(string: "https://apple.com")!
+        let urlB = URL(string: "https://github.com")!
+
+        tabList.openTab(url: urlA)
+        tabList.openTab(url: urlB)
+
+        let tabA = try #require(tabList.tabs.first)
+
+        tabList.renameTab(id: tabA.id, to: "Apple")
+
+        #expect(tabList.tabs[0].title == "Apple")
+        #expect(tabList.tabs[1].title == "Loading...")
+    }
 }

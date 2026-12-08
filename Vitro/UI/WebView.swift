@@ -3,6 +3,8 @@ import WebKit
 
 struct WebView: NSViewRepresentable {
     @Binding var url: URL
+    /// Called whenever the page reports a new, non-empty title.
+    let onTitleChange: (String) -> Void
 
     func makeCoordinator() -> Coordinator {
         Coordinator(parent: self)
@@ -14,6 +16,10 @@ struct WebView: NSViewRepresentable {
         webView.navigationDelegate = coordinator
         coordinator.urlObservation = webView.observe(\.url) { webView, _ in
             if let newURL = webView.url { coordinator.parent.url = newURL }
+        }
+        coordinator.titleObservation = webView.observe(\.title) { webView, _ in
+            // Pages briefly report an empty title while loading; keep the old one.
+            if let title = webView.title, !title.isEmpty { coordinator.parent.onTitleChange(title) }
         }
         return webView
     }
@@ -36,6 +42,7 @@ struct WebView: NSViewRepresentable {
         var parent: WebView
         var lastRequestedURL: URL?
         var urlObservation: NSKeyValueObservation?
+        var titleObservation: NSKeyValueObservation?
 
         init(parent: WebView) {
             self.parent = parent

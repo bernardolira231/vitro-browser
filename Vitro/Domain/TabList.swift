@@ -40,4 +40,10 @@ struct TabList {
 
         tabs[tabIndex].url = url
     }
+
+    mutating func renameTab(id: UUID, to title: String) {
+        guard let tabIndex = tabs.firstIndex(where: { $0.id == id }) else { return }
+
+        tabs[tabIndex].title = title
+    }
 }
