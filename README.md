@@ -19,6 +19,7 @@ A light, fast and customizable web browser for macOS, built with SwiftUI and Web
 - [ ] M3 — Vertical tabs, opened from a `⌘T` command bar
 - [ ] M4 — Workspaces and persistence
 - [ ] M5 — Keyboard shortcuts (`⌘W`, `⌘L`) and polish
+- [ ] M6 — Web extensions (`WKWebExtension`)
 
 ## Tech stack
 
