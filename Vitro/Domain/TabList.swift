@@ -31,7 +31,12 @@ struct TabList {
     }
 
     mutating func navigateActiveTab(to url: URL) {
-        guard let tabIndex = tabs.firstIndex(where: { $0.id == activeTabID }) else { return }
+        guard let activeTabID else { return }
+        navigateTab(id: activeTabID, to: url)
+    }
+
+    mutating func navigateTab(id: UUID, to url: URL) {
+        guard let tabIndex = tabs.firstIndex(where: { $0.id == id }) else { return }
 
         tabs[tabIndex].url = url
     }

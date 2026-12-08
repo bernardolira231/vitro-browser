@@ -144,4 +144,21 @@ struct TabListTests {
 
         #expect(tabA.url == urlA)
     }
+
+    @Test func navigatingATabChangesOnlyThatTab() throws {
+        var tabList = TabList()
+        let urlA = URL(string: "https://apple.com")!
+        let urlB = URL(string: "https://github.com")!
+
+        tabList.openTab(url: urlA)
+        tabList.openTab(url: urlB)
+
+        let tabA = try #require(tabList.tabs.first)
+
+        tabList.navigateTab(id: tabA.id, to: URL(string: "https://youtube.com")!)
+
+        #expect(tabList.tabs[0].url == URL(string: "https://youtube.com")!)
+        #expect(tabList.tabs[1].url == urlB)
+        #expect(tabList.activeTab?.id == tabList.tabs[1].id)
+    }
 }

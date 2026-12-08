@@ -16,14 +16,18 @@ struct ContentView: View {
 
     var body: some View {
         ZStack(alignment: .leading) {
-            if let activeTab = tabList.activeTab {
+            // One WebView per tab, all alive at once. Inactive ones are hidden,
+            // not removed, so switching tabs never reloads the page.
+            ForEach(tabList.tabs) { tab in
                 WebView(
                     url: Binding(
-                        get: { activeTab.url },
-                        set: { newURL in tabList.navigateActiveTab(to: newURL) }
-                    ))
+                        get: { tab.url },
+                        set: { newURL in tabList.navigateTab(id: tab.id, to: newURL) }
+                    )
+                )
+                .opacity(tabList.activeTabID == tab.id ? 1 : 0)
+                .allowsHitTesting(tabList.activeTabID == tab.id)
             }
-
             Color.clear
                 .frame(width: 8)
                 .frame(maxHeight: .infinity)
