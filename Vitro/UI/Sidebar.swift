@@ -6,6 +6,9 @@ struct Sidebar: View {
     @Binding var tabList: TabList
     @Binding var urlText: String
 
+    // macOS focuses the first text field on launch; we want ⌘T to be the way in.
+    @FocusState private var isURLFieldFocused: Bool
+
     var body: some View {
         VStack(spacing: 12) {
             // Drag area where the hidden title bar used to be.
@@ -14,6 +17,7 @@ struct Sidebar: View {
                 .contentShape(Rectangle())
                 .gesture(WindowDragGesture())
             TextField("Search or enter URL", text: $urlText)
+                .focused($isURLFieldFocused)
                 .onSubmit {
                     if let url = URLResolver.resolve(urlText) {
                         tabList.navigateActiveTab(to: url)
@@ -36,6 +40,11 @@ struct Sidebar: View {
         .padding()
         .frame(width: 260)
         .glassEffect(in: .rect(cornerRadius: 16))
+        .task {
+            // AppKit hands out the initial focus after the view appears,
+            // so give it up on the next run loop turn.
+            isURLFieldFocused = false
+        }
     }
 }
 

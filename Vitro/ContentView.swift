@@ -14,8 +14,14 @@ struct ContentView: View {
     @State private var tabList = TabList()
     @State private var isCommandBarVisible = false
 
+    /// The sidebar shows on hover, and stays put while there are no tabs to show.
+    private var showsSidebar: Bool { isSidebarVisible || tabList.tabs.isEmpty }
+
     var body: some View {
         ZStack(alignment: .leading) {
+            if tabList.tabs.isEmpty {
+                BlurBackground()
+            }
             // One WebView per tab, all alive at once. Inactive ones are hidden,
             // not removed, so switching tabs never reloads the page.
             ForEach(tabList.tabs) { tab in
@@ -38,7 +44,7 @@ struct ContentView: View {
                     }
                 }
 
-            if isSidebarVisible {
+            if showsSidebar {
                 Sidebar(tabList: $tabList, urlText: $urlText)
                     .onHover { hovering in
                         if !hovering {
@@ -63,20 +69,17 @@ struct ContentView: View {
         .background(
             WindowAccessor { window in
                 self.window = window
-                setTrafficLightsHidden(!isSidebarVisible)
+                setTrafficLightsHidden(!showsSidebar)
             }
         )
-        .animation(.easeInOut(duration: 0.2), value: isSidebarVisible)
-        .onChange(of: isSidebarVisible) {
-            setTrafficLightsHidden(!isSidebarVisible)
+        .animation(.easeInOut(duration: 0.2), value: showsSidebar)
+        .onChange(of: showsSidebar) {
+            setTrafficLightsHidden(!showsSidebar)
         }
         .onChange(of: tabList.activeTab?.url) {
             if let activeTab = tabList.activeTab {
                 urlText = activeTab.url.absoluteString
             }
-        }
-        .onAppear {
-            tabList.openTab(url: URL(string: "https://youtube.com")!)
         }
         .background {
             Button("New Tab") {
@@ -102,7 +105,7 @@ struct ContentView: View {
         } completionHandler: {
             // Transparent buttons are still clickable, so hide them for real
             // once faded out, unless the sidebar came back in the meantime.
-            if hidden && !isSidebarVisible {
+            if hidden && !showsSidebar {
                 buttons.forEach { $0.isHidden = true }
             }
         }
